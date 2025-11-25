@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>AI Futures Workshop</title>
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--bg: #05060c;
+				--panel: rgba(15, 18, 36, 0.85);
+				--accent: #7f5dff;
+				--accent-2: #41ffe6;
+				--accent-3: #ffb347;
+				--text: #f5f5f5;
+				--muted: #99a1b7;
+				--border: rgba(255, 255, 255, 0.12);
+				font-size: 16px;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+					"Segoe UI", sans-serif;
+				background: radial-gradient(circle at top, #161a3a 0%, #05060c 65%);
+				color: var(--text);
+				min-height: 100vh;
+				overflow-x: hidden;
+			}
+
+			body::before,
+			body::after {
+				content: "";
+				position: fixed;
+				width: 32rem;
+				height: 32rem;
+				filter: blur(140px);
+				opacity: 0.45;
+				z-index: -2;
+			}
+
+			body::before {
+				top: -8rem;
+				left: -6rem;
+				background: #7f5dff;
+			}
+
+			body::after {
+				bottom: -8rem;
+				right: -4rem;
+				background: #41ffe6;
+			}
+
+			header {
+				position: sticky;
+				top: 0;
+				backdrop-filter: blur(12px);
+				background-color: rgba(5, 6, 12, 0.75);
+				border-bottom: 1px solid var(--border);
+				z-index: 5;
+			}
+
+			nav {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 1rem 1.5rem;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+			}
+
+			.logo {
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+
+			.logo-dot {
+				width: 0.75rem;
+				height: 0.75rem;
+				border-radius: 50%;
+				background: linear-gradient(135deg, var(--accent), var(--accent-2));
+				display: inline-block;
+			}
+
+			main {
+				position: relative;
+				z-index: 1;
+			}
+
+			.hero {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 4.5rem 1.5rem 3rem;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+				gap: 3rem;
+				align-items: center;
+				position: relative;
+			}
+
+			.hero::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: radial-gradient(circle at 70% 20%, rgba(127, 93, 255, 0.25), transparent);
+				z-index: -1;
+			}
+
+			.hero-content h1 {
+				font-size: clamp(2.4rem, 5vw, 4.5rem);
+				margin: 0 0 1rem;
+			}
+
+			.hero-content p {
+				color: var(--muted);
+				line-height: 1.6;
+				max-width: 36rem;
+			}
+
+			.typewriter-line {
+				margin: 1.5rem 0;
+				font-size: 1.1rem;
+				color: var(--text);
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.3rem;
+				align-items: center;
+			}
+
+			.typewriter {
+				min-width: 12ch;
+				font-weight: 600;
+				color: var(--accent-2);
+				position: relative;
+			}
+
+			.typewriter::after {
+				content: "";
+				position: absolute;
+				top: 0;
+				right: -4px;
+				width: 2px;
+				height: 100%;
+				background: var(--accent-2);
+				animation: blink 0.8s steps(1) infinite;
+			}
+
+			.hero-tag {
+				display: inline-flex;
+				gap: 0.5rem;
+				align-items: center;
+				padding: 0.35rem 0.85rem;
+				background: rgba(127, 93, 255, 0.12);
+				border: 1px solid rgba(127, 93, 255, 0.35);
+				border-radius: 999px;
+				font-size: 0.9rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				margin-bottom: 1.5rem;
+			}
+
+			.hero-visual {
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				gap: 1.5rem;
+			}
+
+			.hero-graphics {
+				position: relative;
+				padding: 2rem;
+				border-radius: 1.8rem;
+				border: 1px solid rgba(127, 93, 255, 0.25);
+				background: rgba(5, 6, 12, 0.45);
+				overflow: hidden;
+			}
+
+			.hero-graphics svg {
+				width: 100%;
+				height: auto;
+				display: block;
+			}
+
+			.trace-grid path {
+				fill: none;
+				stroke: url(#trace-gradient);
+				stroke-width: 1.2;
+				stroke-dasharray: 6 10;
+				animation: dash 14s linear infinite;
+			}
+
+			.pulse-ring circle {
+				fill: none;
+				stroke: rgba(65, 255, 230, 0.25);
+				stroke-width: 1.5;
+				animation: pulse 4s ease-in-out infinite;
+			}
+
+			.orb {
+				position: absolute;
+				width: 5rem;
+				height: 5rem;
+				border-radius: 50%;
+				filter: blur(2px);
+				opacity: 0.8;
+				animation: float 8s ease-in-out infinite;
+			}
+
+			.orb-one {
+				top: 10%;
+				left: 6%;
+				background: rgba(127, 93, 255, 0.5);
+			}
+
+			.orb-two {
+				bottom: 12%;
+				right: 8%;
+				background: rgba(65, 255, 230, 0.45);
+				animation-delay: -3s;
+			}
+
+			.hero-card {
+				position: relative;
+				padding: 2.5rem;
+				border-radius: 1.5rem;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				box-shadow: 0 30px 80px rgba(5, 6, 12, 0.65);
+				overflow: hidden;
+			}
+
+			.hero-card::before {
+				content: "";
+				position: absolute;
+				inset: 1rem;
+				border-radius: 50%;
+				background: radial-gradient(circle, rgba(127, 93, 255, 0.35), transparent);
+				z-index: 0;
+			}
+
+			.hero-card-content {
+				position: relative;
+				z-index: 1;
+				display: flex;
+				flex-direction: column;
+				gap: 1.5rem;
+			}
+
+			.stat-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+				gap: 1rem;
+			}
+
+			.stat {
+				padding: 1rem;
+				border-radius: 1rem;
+				border: 1px solid var(--border);
+				background: rgba(255, 255, 255, 0.02);
+			}
+
+			.stat strong {
+				font-size: 1.6rem;
+				display: block;
+			}
+
+			.stat span {
+				color: var(--muted);
+				font-size: 0.9rem;
+			}
+
+			.cta-row {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1rem;
+				align-items: center;
+			}
+
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 0.4rem;
+				border: none;
+				border-radius: 999px;
+				padding: 0.85rem 1.8rem;
+				font-size: 1rem;
+				font-weight: 600;
+				cursor: pointer;
+				transition: transform 180ms ease, box-shadow 180ms ease;
+				text-decoration: none;
+			}
+
+			.btn.primary {
+				color: var(--bg);
+				background: linear-gradient(120deg, var(--accent), var(--accent-2));
+				box-shadow: 0 15px 30px rgba(65, 255, 230, 0.25);
+			}
+
+			.btn.secondary {
+				color: var(--text);
+				border: 1px solid var(--border);
+				background: transparent;
+			}
+
+			.btn:hover {
+				transform: translateY(-2px);
+			}
+
+			section {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 2rem 1.5rem 4rem;
+			}
+
+			.section-title {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-bottom: 2rem;
+				gap: 1rem;
+				flex-wrap: wrap;
+			}
+
+			.why-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+				gap: 1.2rem;
+			}
+
+			.why-card {
+				padding: 1.8rem;
+				border-radius: 1.2rem;
+				border: 1px solid var(--border);
+				background: rgba(255, 255, 255, 0.02);
+				min-height: 14rem;
+				position: relative;
+				overflow: hidden;
+			}
+
+			.why-card::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(130deg, rgba(127, 93, 255, 0.15), transparent 65%);
+				opacity: 0;
+				transition: opacity 200ms ease;
+			}
+
+			.why-card:hover::after {
+				opacity: 1;
+			}
+
+			.svg-accent {
+				width: 2.8rem;
+				height: 2.8rem;
+				border-radius: 0.9rem;
+				background: rgba(127, 93, 255, 0.15);
+				display: grid;
+				place-items: center;
+				margin-bottom: 1rem;
+			}
+
+			.muted {
+				color: var(--muted);
+				max-width: 32rem;
+			}
+
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+				gap: 1.2rem;
+			}
+
+			.card {
+				padding: 1.8rem;
+				border-radius: 1.2rem;
+				border: 1px solid var(--border);
+				background: rgba(255, 255, 255, 0.02);
+				min-height: 14rem;
+			}
+
+			.card h3 {
+				margin-top: 0;
+			}
+
+			.schedule {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+				gap: 1.5rem;
+			}
+
+			.testimonials {
+				position: relative;
+			}
+
+			.testimonials::before {
+				content: "";
+				position: absolute;
+				inset: 25% 5% auto;
+				height: 60%;
+				background: radial-gradient(circle, rgba(127, 93, 255, 0.2), transparent);
+				z-index: -1;
+			}
+
+			.testimonial-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+				gap: 1.5rem;
+			}
+
+			.testimonial-card {
+				position: relative;
+				padding: 2rem;
+				border-radius: 1.3rem;
+				border: 1px solid var(--border);
+				background: rgba(10, 12, 24, 0.7);
+				box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+			}
+
+			.testimonial-card p {
+				margin-top: 0;
+				line-height: 1.6;
+			}
+
+			.author {
+				display: flex;
+				align-items: center;
+				gap: 0.8rem;
+				margin-top: 1.5rem;
+			}
+
+			.avatar {
+				width: 2.8rem;
+				height: 2.8rem;
+				border-radius: 50%;
+				background: linear-gradient(135deg, var(--accent), var(--accent-2));
+				display: grid;
+				place-items: center;
+				font-weight: 600;
+				color: var(--bg);
+			}
+
+			.schedule-block {
+				padding: 1.5rem;
+				border-radius: 1.2rem;
+				border: 1px solid var(--border);
+				background: rgba(10, 12, 24, 0.6);
+			}
+
+			.schedule-block strong {
+				color: var(--accent-2);
+				letter-spacing: 0.08em;
+			}
+
+			.faq-list {
+				display: grid;
+				gap: 1rem;
+			}
+
+			details {
+				border: 1px solid var(--border);
+				border-radius: 1rem;
+				background: rgba(5, 6, 12, 0.55);
+				padding: 1.2rem 1.5rem;
+			}
+
+			summary {
+				cursor: pointer;
+				list-style: none;
+				position: relative;
+				font-weight: 600;
+				padding-right: 1.5rem;
+			}
+
+			summary::after {
+				content: "+";
+				position: absolute;
+				right: 0;
+				top: 0;
+				color: var(--accent-2);
+				transition: transform 180ms ease;
+			}
+
+			details[open] summary::after {
+				transform: rotate(45deg);
+			}
+
+			details p {
+				margin-bottom: 0;
+				color: var(--muted);
+				line-height: 1.5;
+			}
+
+			.feature-list {
+				padding-left: 1.2rem;
+				line-height: 1.6;
+			}
+
+			.form-section {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 2rem;
+				align-items: center;
+			}
+
+			form {
+				padding: 2rem;
+				border-radius: 1.5rem;
+				border: 1px solid var(--border);
+				background: rgba(255, 255, 255, 0.03);
+				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+			}
+
+			label {
+				display: block;
+				font-size: 0.85rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--muted);
+				margin-bottom: 0.35rem;
+			}
+
+			input,
+			select,
+			textarea {
+				width: 100%;
+				padding: 0.9rem 1rem;
+				border-radius: 0.9rem;
+				border: 1px solid var(--border);
+				background: rgba(5, 6, 12, 0.6);
+				color: var(--text);
+				font-family: inherit;
+				font-size: 1rem;
+				transition: border 150ms ease, box-shadow 150ms ease;
+			}
+
+			input:focus,
+			select:focus,
+			textarea:focus {
+				outline: none;
+				border-color: var(--accent-2);
+				box-shadow: 0 0 0 3px rgba(65, 255, 230, 0.15);
+			}
+
+			textarea {
+				min-height: 6rem;
+				resize: vertical;
+			}
+
+			.form-row {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+				gap: 1rem;
+			}
+
+			.checkbox {
+				display: flex;
+				gap: 0.6rem;
+				align-items: flex-start;
+				font-size: 0.9rem;
+				color: var(--muted);
+			}
+
+			.checkbox input {
+				width: auto;
+				margin-top: 0.15rem;
+			}
+
+			footer {
+				padding: 2.5rem 1.5rem 3rem;
+				text-align: center;
+				color: var(--muted);
+				border-top: 1px solid var(--border);
+				background: rgba(5, 6, 12, 0.75);
+			}
+
+			.animate-on-scroll {
+				opacity: 0;
+				transform: translateY(24px);
+				transition: opacity 500ms ease, transform 500ms ease;
+			}
+
+			.animate-on-scroll.visible {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			@keyframes blink {
+				0%,
+				50% {
+					opacity: 1;
+				}
+				51%,
+				100% {
+					opacity: 0;
+				}
+			}
+
+			@keyframes dash {
+				to {
+					stroke-dashoffset: -400;
+				}
+			}
+
+			@keyframes pulse {
+				0%,
+				100% {
+					transform: scale(0.95);
+					opacity: 0.4;
+				}
+				50% {
+					transform: scale(1.05);
+					opacity: 0.9;
+				}
+			}
+
+			@keyframes float {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+				50% {
+					transform: translateY(-20px);
+				}
+			}
+
+			@media (max-width: 640px) {
+				nav {
+					flex-direction: column;
+				}
+
+				.section-title {
+					flex-direction: column;
+					text-align: center;
+				}
+
+				.cta-row {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+
+				form {
+					padding: 1.5rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<nav>
+				<div class="logo">
+					<span class="logo-dot"></span>
+					Human+AI Lab
+				</div>
+				<div class="cta-row">
+					<a class="btn secondary" href="#faq">Why Us</a>
+					<a class="btn primary" href="#register">Reserve Seat</a>
+				</div>
+			</nav>
+		</header>
+
+		<main>
+			<section class="hero" id="top">
+				<div class="hero-content animate-on-scroll">
+					<span class="hero-tag">Immersive AI Workshop</span>
+					<h1>Design Human-Centered AI with Confidence</h1>
+					<p>
+						A half-day, hands-on lab for product leaders, designers, and
+						engineers who want to craft AI experiences that feel intuitive,
+						ethical, and distinctly human. Learn from practitioners building the
+						future of intelligent products.
+					</p>
+					<p class="typewriter-line">
+						Crafted for
+						<span class="typewriter" id="typewriter-text" aria-live="polite"></span>
+					</p>
+					<div class="cta-row">
+						<button class="btn primary" type="button">Download Agenda</button>
+						<button
+							class="btn secondary"
+							type="button"
+							onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'})"
+						>
+							Register Now
+						</button>
+					</div>
+				</div>
+				<div class="hero-visual animate-on-scroll">
+					<div class="hero-graphics" aria-hidden="true">
+						<svg viewBox="0 0 400 240" class="trace-grid" role="presentation">
+							<defs>
+								<linearGradient id="trace-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+									<stop offset="0%" stop-color="var(--accent)" />
+									<stop offset="100%" stop-color="var(--accent-2)" />
+								</linearGradient>
+							</defs>
+							<path d="M20 40h120l40 80 80-60h120" />
+							<path d="M20 120h80l40 40 40-60h160" />
+							<path d="M20 200h60l80-100 60 100h160" />
+						</svg>
+						<svg viewBox="0 0 200 200" class="pulse-ring" role="presentation">
+							<circle cx="100" cy="100" r="60" />
+							<circle cx="100" cy="100" r="90" />
+						</svg>
+						<div class="orb orb-one"></div>
+						<div class="orb orb-two"></div>
+					</div>
+					<div class="hero-card">
+						<div class="hero-card-content">
+							<div class="stat-grid">
+								<div class="stat">
+									<strong>4 hrs</strong>
+									<span>Scenario labs</span>
+								</div>
+								<div class="stat">
+									<strong>3 mentors</strong>
+									<span>Human-AI leads</span>
+								</div>
+								<div class="stat">
+									<strong>40 seats</strong>
+									<span>Intimate cohort</span>
+								</div>
+							</div>
+							<p>
+								“The most practical AI workshop we’ve attended. Clear takeaways,
+								authentic conversation, and space to build.”
+							</p>
+							<div class="muted">— Product VP, Relume Labs</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="why-us" aria-labelledby="why-us-title">
+				<div class="section-title">
+					<div>
+						<h2 id="why-us-title">Why teams choose Human+AI Lab</h2>
+						<p class="muted">
+							Built like a pro digital marketing funnel: high-signal curriculum,
+							cinematic storytelling, and measurable outcomes you can pitch to
+							leadership.
+						</p>
+					</div>
+				</div>
+				<div class="why-grid">
+					<article class="why-card animate-on-scroll">
+						<div class="svg-accent">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M4 12h6l2-4 2 8 2-4h4"
+									stroke="var(--accent-2)"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</div>
+						<h3>Human signal systems</h3>
+						<p>
+							Decode intent with bespoke research rituals so your AI feels like a
+							partner, not a black box.
+						</p>
+					</article>
+					<article class="why-card animate-on-scroll">
+						<div class="svg-accent">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M6 20l6-16 6 16M8 14h8"
+									stroke="var(--accent)"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</div>
+						<h3>Proof-ready assets</h3>
+						<p>
+							Leave with polished decks, prompt libraries, and launch checklists
+							worthy of your executive stand-up.
+						</p>
+					</article>
+					<article class="why-card animate-on-scroll">
+						<div class="svg-accent">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M12 5v14M5 12h14"
+									stroke="var(--accent-3)"
+									stroke-width="2"
+									stroke-linecap="round"
+								/>
+							</svg>
+						</div>
+						<h3>Mentor-grade critiques</h3>
+						<p>
+							Access live feedback from designers who have shipped assistants
+							used by millions.
+						</p>
+					</article>
+					<article class="why-card animate-on-scroll">
+						<div class="svg-accent">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M4 7h16M4 12h10M4 17h6"
+									stroke="var(--accent-2)"
+									stroke-width="2"
+									stroke-linecap="round"
+								/>
+							</svg>
+						</div>
+						<h3>Launch-ready messaging</h3>
+						<p>
+							Capture positioning lines, landing-page copy, and nurture cadences
+							that convert curious clicks into waitlists.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<section>
+				<div class="section-title">
+					<div>
+						<h2>What you'll build</h2>
+						<p class="muted">
+							Curated sessions that connect responsible AI principles to rapid
+							prototyping workflows so your next launch feels confident from day
+							one.
+						</p>
+					</div>
+					<div class="cta-row">
+						<span class="muted">March 14 · SF & Live Stream</span>
+					</div>
+				</div>
+				<div class="cards">
+					<article class="card animate-on-scroll">
+						<h3>Human signal mapping</h3>
+						<p>
+							Decode user intentions with guided frameworks and transform messy
+							feedback into reliable AI prompts.
+						</p>
+					</article>
+					<article class="card animate-on-scroll">
+						<h3>Ethics sprints</h3>
+						<p>
+							Stress-test your AI flows with lightweight risk modeling to ensure
+							inclusive, transparent interactions.
+						</p>
+					</article>
+					<article class="card animate-on-scroll">
+						<h3>Voice of mentor</h3>
+						<p>
+							Live critiques from AI research leads who’ve shipped assistants
+							used by millions.
+						</p>
+					</article>
+					<article class="card animate-on-scroll">
+						<h3>Scenario kit</h3>
+						<p>
+							Walk away with ready-to-run canvases, prompt libraries, and team
+							rituals.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<section>
+				<div class="section-title">
+					<div>
+						<h2>Live flow</h2>
+						<p class="muted">A guided arc so every session compounds.</p>
+					</div>
+				</div>
+				<div class="schedule">
+					<div class="schedule-block animate-on-scroll">
+						<strong>09:00</strong>
+						<h3>Immersion warmup</h3>
+						<p class="muted">
+							Align on AI guardrails, map success metrics, and pair up with your
+							mentor pod.
+						</p>
+					</div>
+					<div class="schedule-block animate-on-scroll">
+						<strong>10:15</strong>
+						<h3>Prototype circuit</h3>
+						<p class="muted">
+							Build conversational flows, test with voice of customer clips, and
+							ship a micro-demo.
+						</p>
+					</div>
+					<div class="schedule-block animate-on-scroll">
+						<strong>12:00</strong>
+						<h3>Ethics design review</h3>
+						<p class="muted">
+							Roundtable on failure modes, bias checks, and trust signatures for
+							your AI product.
+						</p>
+					</div>
+					<div class="schedule-block animate-on-scroll">
+						<strong>13:00</strong>
+						<h3>Action playbook</h3>
+						<p class="muted">
+							Capture go-to-market steps, assign owners, and define experiment
+							backlog for the next sprint.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="testimonials" aria-labelledby="testimonials-title">
+				<div class="section-title">
+					<div>
+						<h2 id="testimonials-title">Testimonials</h2>
+						<p class="muted">
+							Social proof from teams who turned concepts into campaigns within
+							days.
+						</p>
+					</div>
+				</div>
+				<div class="testimonial-grid">
+					<article class="testimonial-card animate-on-scroll">
+						<p>
+							“We left with launch-ready messaging and a prototype demo clip. It felt like a
+							top-tier product sprint with a marketing lens baked in.”
+						</p>
+						<div class="author">
+							<div class="avatar">JL</div>
+							<div>
+								<strong>Jade Lin</strong>
+								<div class="muted">VP Product Marketing, Vanta</div>
+							</div>
+						</div>
+					</article>
+					<article class="testimonial-card animate-on-scroll">
+						<p>
+							“The typewriter-style storytelling exercise unlocked a new hero narrative for our assistant. Our paid ads CTR jumped 38%.”
+						</p>
+						<div class="author">
+							<div class="avatar">RS</div>
+							<div>
+								<strong>Ravi Singh</strong>
+								<div class="muted">Growth Lead, Corridor</div>
+							</div>
+						</div>
+					</article>
+					<article class="testimonial-card animate-on-scroll">
+						<p>
+							“We finally aligned product, design, and legal on an AI ethics POV we’re proud to ship. The follow-up playbook keeps us honest.”
+						</p>
+						<div class="author">
+							<div class="avatar">MB</div>
+							<div>
+								<strong>Mina Brooks</strong>
+								<div class="muted">Head of Design Ops, Northwind</div>
+							</div>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<section class="faq" id="faq" aria-labelledby="faq-title">
+				<div class="section-title">
+					<div>
+						<h2 id="faq-title">FAQ</h2>
+						<p class="muted">
+							Everything you need to know before you hit submit.
+						</p>
+					</div>
+					<button class="btn secondary" type="button" onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'})">
+						Secure a seat
+					</button>
+				</div>
+				<div class="faq-list">
+					<details class="animate-on-scroll">
+						<summary>What skill level is required?</summary>
+						<p>
+							You should be comfortable leading product, design, research, or
+							engineering conversations. No advanced math required—just curiosity
+							and a live initiative you can workshop.
+						</p>
+					</details>
+					<details class="animate-on-scroll">
+						<summary>Is this virtual or in-person?</summary>
+						<p>
+							We host a Mission District studio experience plus a live-streamed
+							mirror track. Both cohorts collaborate asynchronously during the
+							ethics sprint.
+						</p>
+					</details>
+					<details class="animate-on-scroll">
+						<summary>Can my team join?</summary>
+						<p>
+							Absolutely. We reserve mini-pods of 3–5 seats for cross-functional
+							crews so you can align messaging, design, and ops in one sprint.
+						</p>
+					</details>
+					<details class="animate-on-scroll">
+						<summary>Do you share assets afterward?</summary>
+						<p>
+							Yes. You’ll receive editable canvases, prompt libraries, and a
+							recap deck within 24 hours so you can brief leadership.
+						</p>
+					</details>
+				</div>
+			</section>
+
+			<section id="register" class="register-section">
+				<div class="section-title">
+					<div>
+						<h2>Reserve your seat</h2>
+						<p class="muted">
+							40 seats only. We review each submission to keep the cohort
+							collaborative and high-signal.
+						</p>
+					</div>
+				</div>
+				<div class="form-section">
+					<div class="animate-on-scroll">
+						<h3>Workshop snapshot</h3>
+						<p class="muted">
+							Thursday, March 14 · 9:00 AM – 1:00 PM PT · Mission District,
+							SF &amp; Virtual Room. Ticket includes curated breakfast, prompt
+							deck, and follow-up coaching circle.
+						</p>
+						<ul class="muted feature-list">
+							<li>Hands-on labs and live critique</li>
+							<li>Curated cohort &amp; mentors</li>
+							<li>Action toolkit for your team</li>
+						</ul>
+					</div>
+					<form id="workshop-form" class="animate-on-scroll">
+						<div class="form-row">
+							<div>
+								<label for="name">Full name</label>
+								<input id="name" name="name" type="text" required />
+							</div>
+							<div>
+								<label for="email">Work email</label>
+								<input id="email" name="email" type="email" required />
+							</div>
+						</div>
+						<div class="form-row">
+							<div>
+								<label for="role">Role</label>
+								<select id="role" name="role" required>
+									<option value="" disabled selected hidden>Select option</option>
+									<option>Product</option>
+									<option>Design</option>
+									<option>Engineering</option>
+									<option>Research</option>
+									<option>Other</option>
+								</select>
+							</div>
+							<div>
+								<label for="company">Company</label>
+								<input id="company" name="company" type="text" />
+							</div>
+						</div>
+						<div>
+							<label for="focus">What do you want to build?</label>
+							<textarea id="focus" name="focus" placeholder="Tell us about your AI initiative"></textarea>
+						</div>
+						<label>Attendance preference</label>
+						<div class="form-row">
+							<label class="checkbox">
+								<input type="radio" name="attendance" value="in-person" aria-label="Attend in person" required />
+								In-person (SF)
+							</label>
+							<label class="checkbox">
+								<input type="radio" name="attendance" value="virtual" aria-label="Attend virtually" />
+								Live stream
+							</label>
+						</div>
+						<label class="checkbox">
+							<input type="checkbox" name="updates" aria-label="Subscribe to workshop updates" />
+							Keep me in the loop about future Human+AI labs.
+						</label>
+						<button class="btn primary" type="submit">Submit application</button>
+						<p id="form-status" class="muted" role="status"></p>
+					</form>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			Human+AI Lab · Crafted for curious teams · hello@humanai.studio
+		</footer>
+
+		<script>
+			const form = document.getElementById("workshop-form");
+			const status = document.getElementById("form-status");
+			const typeTarget = document.getElementById("typewriter-text");
+			const phrases = [
+				"product visionaries",
+				"AI strategists",
+				"experience designers",
+				"research catalysts",
+			];
+			let phraseIndex = 0;
+			let charIndex = 0;
+			let deleting = false;
+
+			if (typeTarget) {
+				typeTarget.textContent = "";
+
+				const typeLoop = () => {
+					const currentPhrase = phrases[phraseIndex];
+					if (!deleting) {
+						charIndex++;
+						typeTarget.textContent = currentPhrase.slice(0, charIndex);
+						if (charIndex === currentPhrase.length) {
+							deleting = true;
+							setTimeout(typeLoop, 1500);
+							return;
+						}
+					} else {
+						charIndex--;
+						typeTarget.textContent = currentPhrase.slice(0, Math.max(charIndex, 0));
+						if (charIndex === 0) {
+							deleting = false;
+							phraseIndex = (phraseIndex + 1) % phrases.length;
+						}
+					}
+					const delay = deleting ? 70 : 110;
+					setTimeout(typeLoop, delay);
+				};
+
+				setTimeout(typeLoop, 800);
+			}
+
+			if (form && status) {
+				form.addEventListener("submit", (event) => {
+					event.preventDefault();
+					status.textContent = "Thanks! We'll review and confirm within 24 hours.";
+				});
+			}
+
+			const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			if (!prefersReducedMotion && "IntersectionObserver" in window) {
+				const animated = document.querySelectorAll(".animate-on-scroll");
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("visible");
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.2 }
+				);
+				animated.forEach((el) => observer.observe(el));
+			} else {
+				document.querySelectorAll(".animate-on-scroll").forEach((el) => {
+					el.classList.add("visible");
+				});
+			}
+
+			const faqItems = document.querySelectorAll(".faq details");
+			faqItems.forEach((item) => {
+				item.addEventListener("toggle", () => {
+					if (item.open) {
+						faqItems.forEach((other) => {
+							if (other !== item) {
+								other.removeAttribute("open");
+							}
+						});
+					}
+				});
+			});
+		</script>
+	</body>
+</html>
